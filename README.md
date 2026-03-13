@@ -11,7 +11,8 @@ Backend MVP for an AI-assisted life planning system built with Node.js, TypeScri
 1. Install dependencies:
    `npm install`
 2. Create `.env` from `.env.example`.
-3. Start PostgreSQL and optionally Redis.
+3. Start local infrastructure:
+   `npm run infra:up`
 4. Run migrations:
    `npm run migration:run`
 5. Seed demo data:
@@ -20,6 +21,20 @@ Backend MVP for an AI-assisted life planning system built with Node.js, TypeScri
    `npm run dev`
 
 The server runs on `http://localhost:4000` and the API root is `http://localhost:4000/api`.
+
+## Local Development Default
+
+The default setup is local-first:
+
+- The API runs directly on your machine with `npm run dev`.
+- PostgreSQL runs on `localhost:5432`.
+- Redis runs on `localhost:6379`.
+- `DATABASE_URL` in `.env.example` already points to the local Postgres instance.
+
+If you want just the supporting services, use:
+
+- `npm run infra:up`
+- `npm run infra:down`
 
 ## Demo Account
 
@@ -44,6 +59,7 @@ After `npm run seed`:
 ## Environment Notes
 
 - `DATABASE_URL` is the primary database connection setting.
+- The default local database is `life_pilot` with user `postgres` and password `postgres`.
 - `DB_SYNCHRONIZE` should stay `false` outside throwaway local development.
 - `OPENAI_API_KEY` is only required for AI-backed endpoints.
 
