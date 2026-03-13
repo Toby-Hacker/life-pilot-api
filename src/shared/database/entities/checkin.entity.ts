@@ -14,7 +14,7 @@ export class CheckIn {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  @Column({ name: "user_id" })
+  @Column({ name: "user_id", type: "uuid" })
   userId!: string;
 
   @ManyToOne(() => User, (user) => user.checkins, { onDelete: "CASCADE" })

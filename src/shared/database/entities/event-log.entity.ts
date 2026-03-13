@@ -13,14 +13,14 @@ export class EventLog {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  @Column({ name: "user_id" })
+  @Column({ name: "user_id", type: "uuid" })
   userId!: string;
 
   @ManyToOne(() => User, (user) => user.eventLogs, { onDelete: "CASCADE" })
   @JoinColumn({ name: "user_id" })
   user!: User;
 
-  @Column()
+  @Column({ type: "varchar" })
   type!: string;
 
   @Column({ type: "jsonb", default: {} })

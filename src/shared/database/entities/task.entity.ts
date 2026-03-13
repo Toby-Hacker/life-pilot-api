@@ -18,28 +18,28 @@ export class Task {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  @Column({ name: "user_id" })
+  @Column({ name: "user_id", type: "uuid" })
   userId!: string;
 
   @ManyToOne(() => User, (user) => user.tasks, { onDelete: "CASCADE" })
   @JoinColumn({ name: "user_id" })
   user!: User;
 
-  @Column({ name: "goal_id", nullable: true })
+  @Column({ name: "goal_id", type: "uuid", nullable: true })
   goalId!: string | null;
 
   @ManyToOne(() => Goal, (goal) => goal.tasks, { onDelete: "SET NULL" })
   @JoinColumn({ name: "goal_id" })
   goal!: Goal | null;
 
-  @Column({ name: "project_id", nullable: true })
+  @Column({ name: "project_id", type: "uuid", nullable: true })
   projectId!: string | null;
 
   @ManyToOne(() => Project, (project) => project.tasks, { onDelete: "SET NULL" })
   @JoinColumn({ name: "project_id" })
   project!: Project | null;
 
-  @Column()
+  @Column({ type: "varchar" })
   title!: string;
 
   @Column({ type: "text", nullable: true })

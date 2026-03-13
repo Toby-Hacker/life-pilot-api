@@ -16,21 +16,21 @@ export class Project {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  @Column({ name: "goal_id" })
+  @Column({ name: "goal_id", type: "uuid" })
   goalId!: string;
 
   @ManyToOne(() => Goal, (goal) => goal.projects, { onDelete: "CASCADE" })
   @JoinColumn({ name: "goal_id" })
   goal!: Goal;
 
-  @Column({ name: "milestone_id", nullable: true })
+  @Column({ name: "milestone_id", type: "uuid", nullable: true })
   milestoneId!: string | null;
 
   @ManyToOne(() => Milestone, (milestone) => milestone.projects, { onDelete: "SET NULL" })
   @JoinColumn({ name: "milestone_id" })
   milestone!: Milestone | null;
 
-  @Column()
+  @Column({ type: "varchar" })
   title!: string;
 
   @Column({ type: "text", nullable: true })

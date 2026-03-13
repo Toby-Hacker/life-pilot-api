@@ -14,14 +14,14 @@ export class DayPlanItem {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  @Column({ name: "day_plan_id" })
+  @Column({ name: "day_plan_id", type: "uuid" })
   dayPlanId!: string;
 
   @ManyToOne(() => DayPlan, (dayPlan) => dayPlan.items, { onDelete: "CASCADE" })
   @JoinColumn({ name: "day_plan_id" })
   dayPlan!: DayPlan;
 
-  @Column({ name: "task_id", nullable: true })
+  @Column({ name: "task_id", type: "uuid", nullable: true })
   taskId!: string | null;
 
   @ManyToOne(() => Task, (task) => task.dayPlanItems, { onDelete: "SET NULL" })

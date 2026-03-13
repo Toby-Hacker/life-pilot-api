@@ -68,6 +68,8 @@ After `npm run seed`:
 - Type-check: `npm run lint`
 - Build: `npm run build`
 
+`migration:run` uses a local `tsx` runner instead of the TypeORM CLI wrapper to avoid Windows-specific package resolution issues.
+
 ## API Collection
 
 Import [postman/life-pilot-api.postman_collection.json](/mnt/c/Users/Amzath/Documents/Training/life-pilot-api/postman/life-pilot-api.postman_collection.json) into Postman or Bruno-compatible tools.

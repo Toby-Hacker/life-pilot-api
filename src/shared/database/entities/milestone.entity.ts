@@ -15,14 +15,14 @@ export class Milestone {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  @Column({ name: "goal_id" })
+  @Column({ name: "goal_id", type: "uuid" })
   goalId!: string;
 
   @ManyToOne(() => Goal, (goal) => goal.milestones, { onDelete: "CASCADE" })
   @JoinColumn({ name: "goal_id" })
   goal!: Goal;
 
-  @Column()
+  @Column({ type: "varchar" })
   title!: string;
 
   @Column({ type: "text", nullable: true })
