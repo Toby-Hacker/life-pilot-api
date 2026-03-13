@@ -21,10 +21,18 @@ import {
 } from "./prompt-templates";
 
 export class AIService {
-  private readonly client: OpenAI;
+  private client: OpenAI | null = null;
 
-  constructor() {
-    this.client = new OpenAI({ apiKey: env.OPENAI_API_KEY });
+  private getClient(): OpenAI {
+    if (!env.OPENAI_API_KEY) {
+      throw new AppError("OPENAI_API_KEY is required for AI endpoints", 500, "AI_CONFIG_MISSING");
+    }
+
+    if (!this.client) {
+      this.client = new OpenAI({ apiKey: env.OPENAI_API_KEY });
+    }
+
+    return this.client;
   }
 
   private async generateStructured<TSchema extends ZodTypeAny>(
@@ -36,7 +44,8 @@ export class AIService {
 
     for (let attempt = 0; attempt <= retries; attempt += 1) {
       try {
-        const response = await this.client.chat.completions.create({
+        const client = this.getClient();
+        const response = await client.chat.completions.create({
           model: env.OPENAI_MODEL,
           response_format: { type: "json_object" },
           messages: [
