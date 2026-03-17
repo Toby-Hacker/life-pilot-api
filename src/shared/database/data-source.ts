@@ -11,6 +11,7 @@ export const AppDataSource = new DataSource({
   url: env.DATABASE_URL,
   synchronize: env.DB_SYNCHRONIZE,
   logging: env.DB_LOGGING || env.NODE_ENV === "development",
+  logger: "debug",
   entities,
   migrations: [path.join(__dirname, "migrations/*.{ts,js}")],
 });
